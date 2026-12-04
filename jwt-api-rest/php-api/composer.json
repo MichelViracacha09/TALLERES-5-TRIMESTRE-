@@ -1,0 +1,5 @@
+{
+  "name": "taller/jwt-api-rest-php",
+  "description": "API REST de tareas protegida con JWT y almacenamiento JSON",
+  "require": { "firebase/php-jwt": "^6.11" }
+}

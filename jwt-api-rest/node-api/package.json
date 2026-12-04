@@ -1,0 +1,15 @@
+{
+  "name": "taller-jwt-api-rest-node",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API REST de tareas protegida con JWT y almacenamiento JSON",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
