@@ -9,3 +9,5 @@ Ramas de entrega:
 - `app-v3.0-taller-pqrs-codeigniter` — PQRS con CodeIgniter 4.
 - `app-v4.0-taller-node` — API de productos JSON, SQLite y MySQL.
 - `app-v5.0-taller-pqrs-node` — PQRS con Node.js.
+
+- `app-v6.0-taller-jwt-api-rest` — taller práctico JWT, APIs REST y códigos de estado (Node.js y PHP).

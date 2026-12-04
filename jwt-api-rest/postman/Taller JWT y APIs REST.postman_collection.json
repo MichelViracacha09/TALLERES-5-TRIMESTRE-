@@ -1,0 +1,40 @@
+{
+  "info": {
+    "_postman_id": "b790b7c4-2421-4d39-9923-f2dc6decd8a2",
+    "name": "Taller JWT, APIs REST y Códigos de Estado",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" },
+    { "key": "token", "value": "" },
+    { "key": "adminUsername", "value": "" },
+    { "key": "adminPassword", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Login - obtener JWT",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) {", "  const body = pm.response.json();", "  pm.collectionVariables.set('token', body.token);", "}"] } }],
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"username\": \"{{adminUsername}}\",\n  \"password\": \"{{adminPassword}}\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/login" }
+    },
+    {
+      "name": "Listar tareas - requiere JWT",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/tareas" }
+    },
+    {
+      "name": "Crear tarea - 201 Created",
+      "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Implementar pruebas de API\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/tareas" }
+    },
+    {
+      "name": "Actualizar tarea 1 - 200 OK",
+      "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"completado\": true\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/tareas/1" }
+    },
+    {
+      "name": "Eliminar tarea 2 - 200 OK",
+      "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/tareas/2" }
+    },
+    {
+      "name": "Listar tareas sin token - 401 Unauthorized",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/tareas" }
+    }
+  ]
+}
